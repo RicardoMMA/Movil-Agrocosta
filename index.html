@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Mockup Móvil — AgroCosta</title>
+<style>
+  :root{
+    --bg:#0b0f12; --surface:#13181d; --surface-2:#171d23; --text:#e7eef5; --muted:#9aa6b2;
+    --brand:#22c55e; --accent:#60a5fa; --warn:#fbbf24; --danger:#f87171; --success:#4ade80;
+    --radius:16px;
+  }
+  html,body{margin:0;background:#0a0c0f;color:var(--text);font:15px/1.45 system-ui,Segoe UI,Roboto}
+  .page{min-height:100vh;display:grid;place-items:center;padding:18px}
+  .phone{
+    width:390px; height:844px; background:linear-gradient(#11161b,#0b0f12);
+    border:12px solid #0b0f12; border-radius:38px; position:relative; box-shadow:0 30px 80px rgba(0,0,0,.6);
+  }
+  .notch{position:absolute;left:50%;top:0;transform:translate(-50%,-2px);
+    width:180px;height:22px;background:#0b0f12;border-bottom-left-radius:16px;border-bottom-right-radius:16px}
+  .screen{position:absolute;inset:14px;border-radius:26px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
+  /* Header */
+  .header{position:sticky;top:0;background:#0f1419;border-bottom:1px solid #1f2731;padding:12px}
+  .row{display:flex;align-items:center;gap:10px}
+  .space{justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:8px}
+  .logo{width:26px;height:26px;border-radius:8px;background:#08331a;color:#84f7b5;display:grid;place-items:center;font-weight:800}
+  .tabs{display:flex;gap:6px;margin-top:8px}
+  .tabs button{flex:1;background:#0f151a;color:#cfe1ff;border:1px solid #1f2b35;padding:8px 10px;border-radius:12px;cursor:pointer}
+  .tabs button[aria-selected="true"]{background:#0f2717;color:#8af3b6;border-color:#1b4a2f}
+  /* Body */
+  .scroller{flex:1;overflow:auto;padding:12px}
+  .search{display:flex;gap:8px;margin:8px 0}
+  .search input{flex:1;background:#0e1318;color:var(--text);border:1px solid #1f2933;border-radius:12px;padding:10px 12px}
+  .btn{background:var(--brand);color:#052e16;border:0;border-radius:12px;padding:10px 12px;font-weight:700;cursor:pointer}
+  .btn.flat{background:#0e1318;color:#d7e2ec;border:1px dashed #2a3642}
+  .card{background:#13181d;border:1px solid #202a34;border-radius:16px;padding:12px;margin-bottom:10px}
+  .card.soft{background:#0e1419}
+  .muted{color:var(--muted)}
+  .pill{font-size:.78rem;background:#0e1a13;color:#7de6a5;border:1px solid #173824;border-radius:999px;padding:3px 8px}
+  .price{display:flex;justify-content:space-between;align-items:center}
+  .delta.up{color:var(--success)} .delta.down{color:var(--danger)} .delta.flat{color:#9db2bf}
+  .grid{display:grid;gap:10px}
+  .grid.cols-2{grid-template-columns:1fr 1fr}
+  .chips{display:flex;gap:8px;overflow:auto;padding-bottom:4px}
+  .chip{background:#0f151a;border:1px solid #22303c;border-radius:999px;padding:6px 10px;white-space:nowrap}
+  .banner{border-radius:12px;padding:10px;border:1px solid #2a3a4a;background:#0f1520}
+  .banner.warn{background:#1a1508;border-color:#806513;color:#f7e3b0}
+  .kpi{font-size:1.8rem;font-weight:800}
+  .footer{padding:10px;color:#a2b3c1;border-top:1px solid #1f2731;text-align:center;background:#0f1419}
+  /* hidden screens */
+  .view{display:none}
+  .view.active{display:block}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="screen">
+      <!-- Header con tabs (navegación de mockup) -->
+      <div class="header">
+        <div class="row space">
+          <div class="brand"><div class="logo">AC</div><b>AgroCosta</b></div>
+          <button class="btn" style="padding:8px 10px" onclick="alert('Menú (mockup)')">≡</button>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Pantallas">
+          <button role="tab" id="t-home" aria-selected="true" onclick="show('home',this)">Inicio</button>
+          <button role="tab" onclick="show('precios',this)">Precios</button>
+          <button role="tab" onclick="show('cultivos',this)">Cultivos</button>
+          <button role="tab" onclick="show('alertas',this)">Alertas</button>
+          <button role="tab" onclick="show('comunidad',this)">Comunidad</button>
+        </div>
+      </div>
+
+      <div class="scroller">
+        <!-- INICIO -->
+        <section id="view-home" class="view active" aria-labelledby="t-home">
+          <div class="search">
+            <input placeholder="🔍 Buscar precios, cultivos, alertas…">
+            <button class="btn" onclick="show('precios')">Buscar</button>
+          </div>
+
+          <div class="card">
+            <div class="row" style="justify-content:space-between">
+              <b>Precios de Hoy</b><span class="pill">Mercados</span>
+            </div>
+            <p class="muted" style="margin:6px 0">Variación vs semana anterior</p>
+            <div class="grid">
+              <div class="price card soft">
+                <div><b>Maíz</b><div class="muted">Por kg</div></div>
+                <div style="text-align:right"><div class="kpi">$1,200</div><div class="delta up">↑ 5%</div></div>
+              </div>
+              <div class="price card soft">
+                <div><b>Yuca</b><div class="muted">Por kg</div></div>
+                <div style="text-align:right"><div class="kpi">$800</div><div class="delta down">↓ 2%</div></div>
+              </div>
+              <div class="price card soft">
+                <div><b>Plátano</b><div class="muted">Por racimo</div></div>
+                <div style="text-align:right"><div class="kpi">$1,500</div><div class="delta up">↑ 3%</div></div>
+              </div>
+            </div>
+            <div style="text-align:center;margin-top:8px">
+              <button class="btn flat" onclick="show('precios')">Ver todos</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <b>Clima Hoy — Barranquilla, Atlántico</b>
+            <div class="row" style="gap:14px;margin-top:6px">
+              <div class="kpi">32°C</div><div class="muted">Parcial nublado • Hum 75% • Viento 15 km/h • Lluvia 20%</div>
+            </div>
+            <div class="banner" style="margin-top:8px"><b>ℹ Alerta:</b> Posibles lluvias en la tarde</div>
+          </div>
+
+          <div class="grid cols-2">
+            <div class="card"><b>Mis Cultivos</b><p class="muted">Fichas y recomendaciones</p><button class="btn flat" onclick="show('cultivos')">Abrir fichas</button></div>
+            <div class="card"><b>Comunidad</b><p class="muted">Foro y asistencia</p><button class="btn flat" onclick="show('comunidad')">Entrar</button></div>
+          </div>
+        </section>
+
+        <!-- PRECIOS -->
+        <section id="view-precios" class="view">
+          <div class="search">
+            <input placeholder="🔍 Maíz, Yuca…">
+            <button class="btn">Filtrar</button>
+          </div>
+          <div class="chips" style="margin-bottom:8px">
+            <div class="chip">Producto ▾</div>
+            <div class="chip">Categoría ▾</div>
+            <div class="chip">Ubicación: Barranquilla ▾</div>
+          </div>
+
+          <div class="card">
+            <div class="row" style="justify-content:space-between">
+              <div>
+                <b>Maíz</b> <span class="pill">Cereales</span>
+                <div class="muted">📍 Barranquilla</div>
+              </div>
+              <div style="text-align:right">
+                <div class="kpi">$1,200</div>
+                <div class="delta up">↑ 5%</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="row" style="justify-content:space-between">
+              <div>
+                <b>Yuca</b> <span class="pill">Tubérculos</span>
+                <div class="muted">📍 Sincelejo</div>
+              </div>
+              <div style="text-align:right">
+                <div class="kpi">$800</div>
+                <div class="delta down">↓ 2%</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card soft muted">Precios referenciales; pueden variar según mercado. Últ. act: 14:30</div>
+        </section>
+
+        <!-- CULTIVOS -->
+        <section id="view-cultivos" class="view">
+          <div class="chips" style="margin-bottom:8px">
+            <div class="chip">Todos</div>
+            <div class="chip">Cereales</div>
+            <div class="chip">Tubérculos</div>
+            <div class="chip">Plátano y Banano</div>
+            <div class="chip">Algodón</div>
+            <div class="chip">Frutales</div>
+          </div>
+
+          <div class="card">
+            <img alt="Maíz" src="https://images.unsplash.com/photo-1592991652431-2c0f1d233a7a?q=80&w=900&auto=format&fit=crop" style="width:100%;height:160px;object-fit:cover;border-radius:12px">
+            <div class="row" style="justify-content:space-between;margin-top:8px">
+              <b>Maíz</b><span class="pill">Cereales</span>
+            </div>
+            <p class="muted">Cultivo cereal fundamental en el Caribe</p>
+            <button class="btn flat" onclick="destacar('maiz')">Ver información completa</button>
+          </div>
+
+          <div class="card">
+            <img alt="Yuca" src="https://images.unsplash.com/photo-1584275144039-00598b3662b5?q=80&w=900&auto=format&fit=crop" style="width:100%;height:160px;object-fit:cover;border-radius:12px">
+            <div class="row" style="justify-content:space-between;margin-top:8px">
+              <b>Yuca</b><span class="pill">Tubérculos</span>
+            </div>
+            <p class="muted">Tubérculo ideal para clima tropical</p>
+            <button class="btn flat" onclick="destacar('yuca')">Ver información completa</button>
+          </div>
+
+          <div id="dest" class="card soft" style="border:1px solid #1e2d1f;background:#0c1610;margin-top:8px">
+            <b id="dest-tit">🌱 Cultivo Destacado: Maíz</b>
+            <ul class="muted" id="dest-ul" style="margin:8px 0 0 16px">
+              <li>Siembra: Abril–Mayo · Sep–Oct</li>
+              <li>Riego: Moderado · 600–800 mm/ciclo</li>
+              <li>Plagas: Cogollero, barrenador</li>
+              <li>Cosecha: 90–120 días</li>
+              <li>Suelo: pH 5.5–7.0</li>
+            </ul>
+            <button class="btn" style="margin-top:8px" onclick="show('precios')">Ver precios del maíz</button>
+          </div>
+        </section>
+
+        <!-- ALERTAS -->
+        <section id="view-alertas" class="view">
+          <div class="banner"><b>ℹ Lluvias intensas (24 h)</b> — Barranquilla y cercanos. Protege semilleros.</div>
+          <div class="banner warn" style="margin-top:8px"><b>⚠ Vientos fuertes</b> — La Guajira. Asegura estructuras y cultivos altos.</div>
+
+          <div class="card">
+            <b>Pronóstico semanal — Barranquilla</b>
+            <div class="chips" style="margin-top:6px">
+              <div class="chip">Lun 32° · 10%</div>
+              <div class="chip">Mar 31° · 30%</div>
+              <div class="chip">Mié 30° · 60%</div>
+              <div class="chip">Jue 29° · 70%</div>
+              <div class="chip">Vie 31° · 40%</div>
+              <div class="chip">Sáb 32° · 15%</div>
+              <div class="chip">Dom 33° · 5%</div>
+            </div>
+          </div>
+
+          <div class="grid">
+            <div class="card"><b>Barranquilla</b><div class="muted">32°C • Hum 75% • Lluvia 20%</div></div>
+            <div class="card"><b>Cartagena</b><div class="muted">31°C • Hum 80% • Lluvia 35%</div></div>
+            <div class="card"><b>Santa Marta</b><div class="muted">30°C • Hum 78% • Lluvia 25%</div></div>
+          </div>
+
+          <div class="card soft">
+            <b>Recomendaciones</b>
+            <ul class="muted" style="margin:6px 0 0 18px">
+              <li>Protege cultivos sensibles Mié–Jue</li>
+              <li>Revisa drenajes antes del miércoles</li>
+              <li>Aprovecha días soleados para fertilización</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- COMUNIDAD -->
+        <section id="view-comunidad" class="view">
+          <div class="grid">
+            <div class="card"><b>Foro de Agricultores</b><p class="muted">Comparte y aprende</p><button class="btn">Entrar</button></div>
+            <div class="card"><b>Capacitaciones</b><p class="muted">Cursos y talleres</p><button class="btn">Ver cursos</button></div>
+            <div class="card"><b>Asistencia Técnica</b><p class="muted">Habla con un experto</p><button class="btn">Contactar</button></div>
+          </div>
+
+          <div class="card">
+            <b>Discusiones recientes</b>
+            <div class="card soft" style="margin-top:8px">
+              <b>¿Control del cogollero con lluvias?</b>
+              <div class="muted">Por Carlos M. • Hace 2 h • 12 respuestas · Plagas</div>
+            </div>
+            <div class="card soft">
+              <b>Variedades de yuca para suelos arenosos</b>
+              <div class="muted">Por María R. • Hace 5 h • 8 respuestas · Cultivos</div>
+            </div>
+            <div style="text-align:center;margin-top:6px"><button class="btn flat">Ver todas</button></div>
+          </div>
+        </section>
+      </div>
+
+      <div class="footer">© <span id="year"></span> AgroCosta — Mockup móvil</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.getElementById('year').textContent=new Date().getFullYear();
+
+  function show(name,btn){
+    // alterna vistas
+    document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+    document.getElementById('view-'+name).classList.add('active');
+    // estado de tabs
+    if(btn){
+      document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected','false'));
+      btn.setAttribute('aria-selected','true');
+    }else{
+      const idx = {home:0, precios:1, cultivos:2, alertas:3, comunidad:4}[name] || 0;
+      const b = document.querySelectorAll('.tabs button')[idx];
+      document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected','false'));
+      if(b) b.setAttribute('aria-selected','true');
+    }
+  }
+
+  function destacar(tipo){
+    if(tipo==='yuca'){
+      document.getElementById('dest-tit').textContent='🌱 Cultivo Destacado: Yuca';
+      document.getElementById('dest-ul').innerHTML=`
+        <li>Siembra: Todo el año (mejor al inicio de lluvias)</li>
+        <li>Riego: Bajo a moderado</li>
+        <li>Plagas: Trips, Mosca blanca</li>
+        <li>Cosecha: 8–12 meses</li>
+        <li>Suelo: Franco-arenoso, pH 5.5–6.5</li>`;
+    }else{
+      document.getElementById('dest-tit').textContent='🌱 Cultivo Destacado: Maíz';
+      document.getElementById('dest-ul').innerHTML=`
+        <li>Siembra: Abril–Mayo · Sep–Oct</li>
+        <li>Riego: Moderado · 600–800 mm/ciclo</li>
+        <li>Plagas: Cogollero, barrenador</li>
+        <li>Cosecha: 90–120 días</li>
+        <li>Suelo: pH 5.5–7.0</li>`;
+    }
+  }
+</script>
+</body>
+</html>
